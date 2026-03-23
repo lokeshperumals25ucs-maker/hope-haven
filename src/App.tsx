@@ -1,0 +1,55 @@
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { LanguageProvider } from "@/contexts/LanguageContext";
+import Index from "./pages/Index";
+import NotFound from "./pages/NotFound";
+import Login from "./pages/Login";
+import ResetPassword from "./pages/ResetPassword";
+import AdminDashboard from "./pages/AdminDashboard";
+import DonorDashboard from "./pages/DonorDashboard";
+import NeedsBoard from "./pages/NeedsBoard";
+import ChildrensDayEvent from "./pages/ChildrensDayEvent";
+import PongalEvent from "./pages/PongalEvent";
+import RepublicDayEvent from "./pages/RepublicDayEvent";
+import BlackThunderTrip from "./pages/BlackThunderTrip";
+import AnnualDayEvent from "./pages/AnnualDayEvent";
+import SportsDayEvent from "./pages/SportsDayEvent";
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <LanguageProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
+            {/* Legacy auth routes redirect to unified login */}
+            <Route path="/admin-auth" element={<Navigate to="/login" replace />} />
+            <Route path="/donor-auth" element={<Navigate to="/login" replace />} />
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/donor-dashboard" element={<DonorDashboard />} />
+            <Route path="/needs" element={<NeedsBoard />} />
+            <Route path="/events/childrens-day" element={<ChildrensDayEvent />} />
+            <Route path="/events/pongal" element={<PongalEvent />} />
+            <Route path="/events/republic-day" element={<RepublicDayEvent />} />
+            <Route path="/events/black-thunder-trip" element={<BlackThunderTrip />} />
+            <Route path="/events/annual-day" element={<AnnualDayEvent />} />
+            <Route path="/events/sports-day" element={<SportsDayEvent />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </LanguageProvider>
+  </QueryClientProvider>
+);
+
+export default App;

@@ -1,0 +1,1 @@
+ALTER TABLE public.volunteer_registrations ADD COLUMN address text, ADD COLUMN age integer;
