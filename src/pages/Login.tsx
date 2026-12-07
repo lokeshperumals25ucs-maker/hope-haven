@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,9 +12,10 @@ type AuthMode = "login" | "signup";
 
 const Login = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { toast } = useToast();
   const { t } = useLanguage();
-  const [mode, setMode] = useState<AuthMode>("login");
+  const [mode, setMode] = useState<AuthMode>(location.pathname === "/signup" ? "signup" : "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
@@ -23,6 +24,11 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [forgotMode, setForgotMode] = useState(false);
+
+  useEffect(() => {
+    setMode(location.pathname === "/signup" ? "signup" : "login");
+    setForgotMode(false);
+  }, [location.pathname]);
 
   // When used standalone (at /login route), redirect on auth
   useEffect(() => {
@@ -227,7 +233,16 @@ const Login = () => {
                 </form>
 
                 <div className="mt-4 flex flex-col items-center gap-2">
-                  <button onClick={() => setMode(mode === "login" ? "signup" : "login")} className="text-sm text-primary hover:underline">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextMode: AuthMode = mode === "login" ? "signup" : "login";
+                      setMode(nextMode);
+                      setForgotMode(false);
+                      navigate(nextMode === "signup" ? "/signup" : "/login");
+                    }}
+                    className="text-sm text-primary hover:underline"
+                  >
                     {mode === "login" ? t("login.noAccount") : t("login.hasAccount")}
                   </button>
                 </div>
