@@ -1,3 +1,3 @@
 # Roadmap
 
-- [ ] Trace every donation/payment button and make each open the working payment flow.
+- [ ] Route every donation button to the confirmed payment flow (blocked: awaiting payment method and, for UPI, the verified recipient ID).
