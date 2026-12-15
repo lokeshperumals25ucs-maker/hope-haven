@@ -1,3 +1,3 @@
 # Roadmap
 
-- [ ] Route every donation button to the confirmed payment flow (blocked: awaiting the verified UPI recipient ID).
+- [ ] Route every cash-donation button to the shared UPI payment flow (blocked: awaiting the exact UPI ID linked to `9597810571`).

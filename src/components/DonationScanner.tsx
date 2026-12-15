@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { QrCode, IndianRupee, Copy, Check, Smartphone } from "lucide-react";
+import { QrCode, IndianRupee, Copy, Check, Smartphone, Info } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -12,27 +12,13 @@ const DonationScanner = () => {
   const [amount, setAmount] = useState<string>("");
   const [copied, setCopied] = useState(false);
 
-  const upiId = "helpinghearts@upi";
-  const upiName = "Helping Hearts Children Home";
-
-  const generateUPILink = () => {
-    const amt = amount || "0";
-    return `upi://pay?pa=${upiId}&pn=${encodeURIComponent(upiName)}&am=${amt}&cu=INR`;
-  };
+  const recipientMobileNumber = "9597810571";
 
   const copyUpiId = () => {
-    navigator.clipboard.writeText(upiId);
+    navigator.clipboard.writeText(recipientMobileNumber);
     setCopied(true);
     toast({ title: t("upi.copied"), description: t("upi.copiedDesc") });
     setTimeout(() => setCopied(false), 2000);
-  };
-
-  const openUPIApp = () => {
-    if (!amount) {
-      toast({ title: t("upi.enterAmount"), description: t("upi.enterAmountDesc"), variant: "destructive" });
-      return;
-    }
-    window.location.href = generateUPILink();
   };
 
   return (
@@ -53,19 +39,19 @@ const DonationScanner = () => {
           <div className="bg-card rounded-2xl border border-border p-6 md:p-8 shadow-card">
             <div className="text-center mb-8">
               <div className="inline-block p-4 bg-background rounded-2xl border border-border shadow-soft">
-                <div className="w-48 h-48 bg-muted rounded-xl flex items-center justify-center">
+                <div className="w-48 h-48 bg-muted rounded-xl flex items-center justify-center p-4">
                   <div className="text-center">
-                    <QrCode className="w-24 h-24 text-primary mx-auto mb-2" />
-                    <p className="text-xs text-muted-foreground">UPI QR Code</p>
+                    <QrCode className="w-16 h-16 text-muted-foreground mx-auto mb-3" />
+                    <p className="text-xs text-muted-foreground">{t("upi.qrPending")}</p>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="mb-8">
-              <label className="block text-sm font-medium text-foreground mb-2">UPI ID</label>
+              <label className="block text-sm font-medium text-foreground mb-2">{t("upi.recipientPhone")}</label>
               <div className="flex items-center gap-2">
-                <div className="flex-1 px-4 py-3 rounded-lg border border-border bg-muted/50 text-foreground font-mono">{upiId}</div>
+                <div className="flex-1 px-4 py-3 rounded-lg border border-border bg-muted/50 text-foreground font-mono">{recipientMobileNumber}</div>
                 <Button variant="outline" size="icon" onClick={copyUpiId}>
                   {copied ? <Check className="w-4 h-4 text-secondary" /> : <Copy className="w-4 h-4" />}
                 </Button>
@@ -106,34 +92,17 @@ const DonationScanner = () => {
               </div>
             </div>
 
-            <Button variant="hero" size="xl" className="w-full" onClick={openUPIApp}>
+            <div className="mb-4 rounded-lg border border-border bg-muted/50 p-4 flex items-start gap-3">
+              <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+              <p className="text-sm text-muted-foreground">{t("upi.paymentPendingDesc")}</p>
+            </div>
+
+            <Button variant="hero" size="xl" className="w-full" disabled>
               <Smartphone className="w-5 h-5" />
-              {t("upi.payButton")}
+              {t("upi.payDisabled")}
             </Button>
 
-            <p className="text-center text-xs text-muted-foreground mt-4">{t("upi.appsNote")}</p>
-
-            <div className="mt-8 pt-6 border-t border-border">
-              <h4 className="font-semibold text-foreground mb-4 text-center">{t("upi.bankTransfer")}</h4>
-              <div className="bg-muted/50 rounded-lg p-4 space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">{t("upi.accountName")}</span>
-                  <span className="font-medium text-foreground">Helping Hearts Children Home</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">{t("upi.bank")}</span>
-                  <span className="font-medium text-foreground">State Bank of India</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">{t("upi.accountNo")}</span>
-                  <span className="font-medium text-foreground">1234567890</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">IFSC:</span>
-                  <span className="font-medium text-foreground">SBIN0001234</span>
-                </div>
-              </div>
-            </div>
+            <p className="text-center text-xs text-muted-foreground mt-4">{t("upi.paymentPending")}</p>
           </div>
         </div>
       </div>
